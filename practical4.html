@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Student Marks Calculator built with JavaScript DOM manipulation.">
+  <title>Student Marks Calculator | Priya Kumari</title>
+  <link rel="stylesheet" href="css/practical4.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="container header-row">
+      <div>
+        <p class="eyebrow">Interactive JavaScript Tool</p>
+        <h1>Student Marks Calculator</h1>
+      </div>
+      <span class="erp-pill">ERP: RU-26-00135</span>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Student Details &amp; Marks</h2>
+      <p class="hint">Enter marks from <strong>0</strong> to <strong>100</strong> in all five subjects.</p>
+
+      <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+      <form id="marksForm" novalidate>
+        <div class="field">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" name="studentName" placeholder="e.g., Priya Kumari" autocomplete="name" required>
+          <small class="field-error" id="err-studentName"></small>
+        </div>
+
+        <fieldset class="subjects-grid">
+          <legend>Subject Marks (Out of 100)</legend>
+
+          <div class="field">
+            <label for="sub1">Web Technologies</label>
+            <input type="number" id="sub1" data-subject="Web Technologies" min="0" max="100" step="any" placeholder="0 – 100" required>
+            <small class="field-error" id="err-sub1"></small>
+          </div>
+
+          <div class="field">
+            <label for="sub2">Programming in C</label>
+            <input type="number" id="sub2" data-subject="Programming in C" min="0" max="100" step="any" placeholder="0 – 100" required>
+            <small class="field-error" id="err-sub2"></small>
+          </div>
+
+          <div class="field">
+            <label for="sub3">Mathematics</label>
+            <input type="number" id="sub3" data-subject="Mathematics" min="0" max="100" step="any" placeholder="0 – 100" required>
+            <small class="field-error" id="err-sub3"></small>
+          </div>
+
+          <div class="field">
+            <label for="sub4">Digital Logic</label>
+            <input type="number" id="sub4" data-subject="Digital Logic" min="0" max="100" step="any" placeholder="0 – 100" required>
+            <small class="field-error" id="err-sub4"></small>
+          </div>
+
+          <div class="field">
+            <label for="sub5">Communication Skills</label>
+            <input type="number" id="sub5" data-subject="Communication Skills" min="0" max="100" step="any" placeholder="0 – 100" required>
+            <small class="field-error" id="err-sub5"></small>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="calculateBtn" class="btn btn-primary">Calculate</button>
+          <button type="button" id="sampleBtn" class="btn btn-secondary">Load Sample</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card result-card" aria-labelledby="result-heading" aria-live="polite">
+      <h2 id="result-heading">Grade Report</h2>
+
+      <div id="emptyState" class="empty-state">
+        <p>Enter the student name and marks in all five subjects, then click <strong>Calculate</strong> to generate the result.</p>
+      </div>
+
+      <div id="resultContent" hidden>
+        <div class="result-top">
+          <div>
+            <p class="result-label">Student Name</p>
+            <p id="resName" class="result-student">—</p>
+          </div>
+          <div id="gradeBadge" class="grade-badge">—</div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">Total Marks</span>
+            <strong id="resTotal" class="metric-value">0 / 500</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Percentage</span>
+            <strong id="resPercentage" class="metric-value">0.00%</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Grade</span>
+            <strong id="resGrade" class="metric-value">—</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Percentage indicator">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <p id="resRemark" class="remark"></p>
+
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th scope="col">Subject</th>
+              <th scope="col">Marks</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grade-scale">
+        <h3>Grading Scale</h3>
+        <ul>
+          <li><strong>A+</strong>: 90% – 100%</li>
+          <li><strong>A</strong>: 80% – 89.99%</li>
+          <li><strong>B+</strong>: 70% – 79.99%</li>
+          <li><strong>B</strong>: 60% – 69.99%</li>
+          <li><strong>C</strong>: 50% – 59.99%</li>
+          <li><strong>D</strong>: 40% – 49.99%</li>
+          <li><strong>F</strong>: Below 40%</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2026 Priya Kumari (ERP: RU-26-00135) | Student Marks Calculator</p>
+  </footer>
+
+  <script src="js/practical4.js"></script>
+</body>
+</html>
